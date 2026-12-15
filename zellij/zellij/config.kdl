@@ -1,0 +1,130 @@
+// Zellij config tuned for Hermes Agent TUI + opencode.
+//
+// Design rules:
+//  * Zellij never eats Ctrl-<key> — Hermes TUI and opencode both bind many of them
+//    (ctrl+b, ctrl+c, ctrl+p, ctrl+x, ctrl+t, ctrl+s, ctrl+g, ctrl+q ...).
+//    Every zellij action lives behind Alt-<key> instead.
+//  * Two profiles, both plain layouts: `default` (Hermes only) and `dev`
+//    (Hermes + opencode + shell). Entrypoints: `zellij` and `zdev`.
+//  * copy_on_select off so selecting text inside the TUIs is not destructive.
+
+// ---- behaviour -------------------------------------------------------------
+
+default_layout "default"         // profile: Hermes-only; `zdev` opens the dev profile (dev.kdl)
+default_mode "normal"
+pane_frames false                // more room for the TUIs, no borders
+simplified_ui true               // ASCII tab/status bar: no powerline PUA glyphs
+                                 // (ghostty's font has none, so the bar rendered black-on-black)
+copy_on_select false
+scroll_buffer_size 20000
+show_startup_tips false
+show_release_notes false
+auto_layout false                // the layout file is authoritative
+attach_to_session false          // `zellij` inside zellij nests instead of failing on the mutex
+
+// ---- keybinds --------------------------------------------------------------
+// clear-defaults: nothing is bound unless listed here, so no Ctrl chord is stolen
+// from Hermes or opencode.
+
+keybinds clear-defaults=true {
+
+    normal {
+        // modes
+        bind "Alt p"     { SwitchToMode "pane"; }
+        bind "Alt t"     { SwitchToMode "tab"; }
+        bind "Alt n"     { SwitchToMode "resize"; }
+        bind "Alt s"     { SwitchToMode "scroll"; }
+        bind "Alt o"     { SwitchToMode "session"; }
+        bind "Alt m"     { SwitchToMode "move"; }
+
+        // everyday actions (new pane lives in pane mode: Alt p then r/n)
+        bind "Alt f"     { ToggleFloatingPanes; SwitchToMode "normal"; }
+        bind "Alt z"     { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "Alt w"     { TogglePaneFrames; SwitchToMode "normal"; }
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt Left"  { GoToPreviousTab; }
+        bind "Alt Right" { GoToNextTab; }
+
+        // focus, vim-style
+        bind "Alt h" { MoveFocus "Left"; }
+        bind "Alt j" { MoveFocus "Down"; }
+        bind "Alt k" { MoveFocus "Up"; }
+        bind "Alt l" { MoveFocus "Right"; }
+
+        // escape hatches
+        bind "Alt d" { Detach; }
+        bind "Alt q" { Quit; }
+    }
+
+    pane {
+        bind "h" { MoveFocus "Left"; SwitchToMode "normal"; }
+        bind "j" { MoveFocus "Down"; SwitchToMode "normal"; }
+        bind "k" { MoveFocus "Up"; SwitchToMode "normal"; }
+        bind "l" { MoveFocus "Right"; SwitchToMode "normal"; }
+        bind "n" { NewPane "Down"; SwitchToMode "normal"; }
+        bind "r" { NewPane "Right"; SwitchToMode "normal"; }
+        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        bind "f" { ToggleFloatingPanes; SwitchToMode "normal"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "Esc" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+
+    tab {
+        bind "n" { NewTab; SwitchToMode "normal"; }
+        bind "x" { CloseTab; SwitchToMode "normal"; }
+        bind "r" { SwitchToMode "renametab"; }
+        bind "h" { GoToPreviousTab; SwitchToMode "normal"; }
+        bind "l" { GoToNextTab; SwitchToMode "normal"; }
+        bind "1" { GoToTab 1; SwitchToMode "normal"; }
+        bind "2" { GoToTab 2; SwitchToMode "normal"; }
+        bind "3" { GoToTab 3; SwitchToMode "normal"; }
+        bind "4" { GoToTab 4; SwitchToMode "normal"; }
+        bind "Esc" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+
+    renametab {
+        bind "Esc" { UndoRenameTab; SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+
+    resize {
+        bind "h" { Resize "Increase Left"; }
+        bind "j" { Resize "Increase Down"; }
+        bind "k" { Resize "Increase Up"; }
+        bind "l" { Resize "Increase Right"; }
+        bind "Esc" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+
+    move {
+        bind "h" { MovePane "Left"; }
+        bind "j" { MovePane "Down"; }
+        bind "k" { MovePane "Up"; }
+        bind "l" { MovePane "Right"; }
+        bind "Esc" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+
+    scroll {
+        bind "j" { ScrollDown; }
+        bind "k" { ScrollUp; }
+        bind "d" { HalfPageScrollDown; }
+        bind "u" { HalfPageScrollUp; }
+        bind "g" { ScrollToTop; }
+        bind "G" { ScrollToBottom; }
+        bind "Esc" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+
+    session {
+        bind "d" { Detach; }
+        bind "q" { Quit; }
+        bind "Esc" { SwitchToMode "normal"; }
+        bind "Enter" { SwitchToMode "normal"; }
+    }
+}

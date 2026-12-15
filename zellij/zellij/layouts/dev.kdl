@@ -1,0 +1,39 @@
+// dev profile: Hermes orchestrator TUI + opencode + shell, side by side.
+// Launch: `zdev` (or `hz`). Default profile is Hermes-only (layouts/default.kdl).
+//
+//   ┌───────────── Hermes TUI ─────────────┬── opencode ──┐
+//   │                                      │              │
+//   │                                      ├── shell ─────┤
+//   └──────────────────────────────────────┴──────────────┘
+//
+// Tab 2 is the oc run log tail (`~/.local/state/oc-runs`, newest file),
+// tab 3 is a plain shell for git / tests.
+
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+    }
+
+    tab name="hermes" focus=true {
+        pane split_direction="vertical" {
+            pane size="62%" name="hermes" command="hermes"
+            pane split_direction="horizontal" {
+                pane size="55%" name="opencode" command="opencode"
+                pane name="shell" command="bash"
+            }
+        }
+    }
+
+    tab name="oc-logs" {
+        pane name="oc-log" command="bash" {
+            args "-lc" "d=$HOME/.local/state/oc-runs; f=$(ls -t \"$d\" 2>/dev/null | head -1); if [ -n \"$f\" ]; then tail -f \"$d/$f\"; else echo 'no oc runs yet'; exec bash; fi"
+        }
+    }
+
+    tab name="shell" {
+        pane name="shell" command="bash"
+    }
+}

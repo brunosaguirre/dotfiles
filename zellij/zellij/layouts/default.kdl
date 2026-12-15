@@ -1,0 +1,23 @@
+// Default profile: one Hermes TUI session, nothing else.
+// Launch: plain `zellij` or `zellij attach -c <name>`.
+// Other profile: layouts/dev.kdl (launch with `zdev`).
+
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+    }
+
+    tab name="hermes" focus=true {
+        pane name="hermes" command="hermes" {
+            args "--tui"
+        }
+    }
+
+    // second tab: plain fish shell
+    tab name="shell" {
+        pane name="fish" command="fish"
+    }
+}

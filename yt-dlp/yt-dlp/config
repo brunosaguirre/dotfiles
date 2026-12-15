@@ -1,0 +1,7 @@
+# Global yt-dlp config
+# Enable JS challenge solver for YouTube
+--remote-components ejs:github
+# Use best audio quality
+-f bestaudio
+# Embed metadata in downloads
+--embed-metadata

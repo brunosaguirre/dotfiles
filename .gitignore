@@ -1,0 +1,10 @@
+*.bak-*
+*.bak.*
+*.bak2
+*.part
+*~
+.DS_Store
+
+# secrets never leave this machine
+secrets.fish
+*.secrets.fish

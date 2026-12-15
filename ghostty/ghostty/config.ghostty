@@ -1,0 +1,76 @@
+# This is the configuration file for Ghostty.
+#
+# This template file has been automatically created at the following
+# path since Ghostty couldn't find any existing config files on your system:
+#
+#   /home/bruno/.config/ghostty/config.ghostty
+#
+# The template does not set any default options, since Ghostty ships
+# with sensible defaults for all options.
+# Note that you should not paste the output of `ghostty +show-config
+# --default` into your config: some default options actually conflict with each other
+# when explicitly set in a configuration file. Instead, only set the
+# options you actually need.
+#
+# Run `ghostty +show-config --default --docs` to view a list of
+# all available config options and their default values.
+#
+# Additionally, each config option is also explained in detail
+# on Ghostty's website, at https://ghostty.org/docs/config.
+#
+# Ghostty can reload the configuration while running by using the menu
+# options or the bound key (default: Command + Shift + comma on macOS and
+# Control + Shift + comma on other platforms). Not all config options can be
+# reloaded while running; some only apply to new windows and others may require
+# a full restart to take effect.
+
+# Config syntax crash course
+# ==========================
+# # The config file consists of simple key-value pairs,
+# # separated by equals signs.
+# font-family = Iosevka
+# window-padding-x = 2
+#
+# # Spacing around the equals sign does not matter.
+# # All of these are identical:
+# key=value
+# key= value
+# key =value
+# key = value
+#
+# # Any line beginning with a # is a comment. It's not possible to put
+# # a comment after a config option, since it would be interpreted as a
+# # part of the value. For example, this will have a value of "#123abc":
+# background = #123abc
+#
+# # Empty values are used to reset config keys to default.
+# key =
+#
+# # Some config options have unique syntaxes for their value,
+# # which is explained in the docs for that config option.
+# # Just for example:
+# resize-overlay-duration = 4s 200ms
+
+# --- my settings ---
+font-family = MesloLGS Nerd Font Mono
+#font-family = JetBrainsMono Nerd Font
+#font-family = Hack Nerd Font
+font-size = 12
+font-thicken = true
+cursor-style = underline
+cursor-style-blink = true
+# Matrix green; must sit after 'theme =' so it overrides noctalia's cursor color.
+cursor-color = #00ff41
+# Ghostty's shell integration otherwise forces a bar cursor at the prompt.
+# Same list as the 1.4 defaults, minus 'cursor'.
+shell-integration-features = no-cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
+# The underline cursor rect height = metrics.cursor_thickness (sprite/draw/special.zig),
+# NOT underline_thickness. Reference screenshot measured 4 solid px = base 1 + 3.
+# NOTE: this also fattens bar-style cursors used by vim insert mode etc.
+adjust-cursor-thickness = 3
+theme = noctalia
+window-decoration = false
+window-show-tab-bar = never
+# Pass Ctrl+Tab through to tmux (tmux binds it to next-window) instead of
+# Ghostty cycling its own tabs.
+keybind = ctrl+tab=unbind

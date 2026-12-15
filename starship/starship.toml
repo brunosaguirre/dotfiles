@@ -1,0 +1,219 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Matrix console theme.
+# Palette + marker set taken from the Oh My Posh reference theme
+# github.com/niloiturra/oh-my-push-theme-nirloks-matrix, adapted to Starship.
+# Deviation from the reference (per request): no segment backgrounds —
+# everything is foreground color over the plain terminal black.
+#
+# Layout:
+#   line 1 left : os · [user@ on ssh/root] · docker/conda · language versions
+#   line 1 right: git branch+status · cmd duration · time
+#   line 2      : [directory] ❯ (path bracketed; prompt bright green, red on failure)
+
+palette = 'matrix'
+add_newline = true
+
+format = """
+[](fg:deepgreen)\
+$os\
+$username\
+$docker_context\
+$conda\
+$python\
+$nodejs\
+${custom.javascript}\
+${custom.typescript}\
+$rust\
+$golang\
+$bun\
+$c\
+$php\
+$java\
+$kotlin\
+$haskell\
+$line_break\
+$directory\
+$character"""
+
+right_format = """
+$git_branch\
+$git_status\
+$cmd_duration\
+$time"""
+
+# ---------------------------------------------------------------- palette --
+[palettes.matrix]
+ink       = "#0D0208"   # reference 'black'      — the void behind the rain
+deepgreen = "#003B00"   # reference 'green-black' — separators / ambient
+green     = "#008F11"   # reference 'green-normal'— status, secondary markers
+bright    = "#00FF41"   # reference 'green-white' — path, branch, prompt
+lime      = "#bcf57b"   # reference 'green-yellow'— durations, envs
+softred   = "#cc2323"   # reference 'red-soft'    — failures, dirty git
+
+# ------------------------------------------------------------------- left --
+[os]
+disabled = false
+style = "fg:bright"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Windows = " "
+Ubuntu = "󰕈 "
+SUSE = " "
+Raspbian = "󰐿 "
+Mint = "󰣭 "
+Macos = "󰀵 "
+Manjaro = " "
+Linux = "󰌽 "
+Gentoo = "󰣨 "
+Fedora = "󰣛 "
+Alpine = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = "󰣇 "
+Artix = "󰣇 "
+CachyOS = " "
+CentOS = " "
+Debian = "󰣚 "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Void = " "
+
+[username]
+# Only appears over ssh or as root — useful marker, invisible locally.
+show_always = false
+style_user = "fg:green"
+style_root = "fg:softred bold"
+format = '[$user@]($style)'
+
+[directory]
+style = "fg:bright"
+format = '[\[]($style)[[$read_only]($read_only_style)[$path]($style)\]]($style) '
+read_only = ""
+read_only_style = "fg:lime"
+truncation_length = 3
+truncation_symbol = "…/"
+home_symbol = "~"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[docker_context]
+symbol = ""
+style = "fg:green"
+format = '[$symbol $context ]($style)'
+
+[conda]
+style = "fg:lime"
+format = '[\($environment\) ]($style)'
+ignore_base = false
+
+# Languages: dim phosphor, appear only when the toolchain is detected.
+[python]
+symbol = "󱔎"
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[nodejs]
+symbol = "󰎙"
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[custom.javascript]
+symbol = "󰌞"
+style = "fg:green"
+format = '[\[$symbol\] ]($style)'
+command = "true"
+detect_extensions = ["js", "mjs", "cjs", "jsx"]
+
+[custom.typescript]
+symbol = "󰛦"
+style = "fg:green"
+format = '[\[$symbol\] ]($style)'
+command = "true"
+detect_extensions = ["ts", "tsx", "mts", "cts"]
+
+[rust]
+symbol = ""
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[golang]
+symbol = ""
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[bun]
+symbol = ""
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[c]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol\] ]($style)'
+
+[php]
+symbol = ""
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[java]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[kotlin]
+symbol = ""
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+[haskell]
+symbol = ""
+style = "fg:green"
+format = '[\[$symbol $version\] ]($style)'
+
+# ------------------------------------------------------------------ right --
+[git_branch]
+symbol = ""
+style = "fg:bright"
+format = '[$symbol $branch]($style)'
+
+[git_status]
+style = "fg:softred"
+format = '[ $all_status$ahead_behind]($style)'
+modified = "!"
+staged = "+"
+deleted = "x"
+conflicted = "="
+untracked = "?"
+ahead = "↑${count}"
+behind = "↓${count}"
+diverged = "↕${ahead_count}${behind_count}"
+stashed = "⚑${count}"
+
+[cmd_duration]
+min_time = 2000
+style = "fg:lime"
+format = '[  $duration]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "fg:green"
+format = '  [ $time]($style)'
+
+# ----------------------------------------------------------------- prompt --
+[character]
+success_symbol = '[❯](bold fg:bright)'
+error_symbol = '[❯](bold fg:softred)'
+vimcmd_symbol = '[❮](bold fg:lime)'
+vimcmd_replace_one_symbol = '[❮](bold fg:lime)'
+vimcmd_replace_symbol = '[❮](bold fg:lime)'
+vimcmd_visual_symbol = '[❮](bold fg:lime)'
