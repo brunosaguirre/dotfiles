@@ -58,8 +58,3 @@ stow --dir=. --target="$HOME/.config" --adopt <pkg>      # adopt + link
 ```
 Add the name to `CONFIG_PKGS` (or `HOME_PKGS`) in `sync.sh`.
 
-## Related
-
-`~/Projects/sysadmin/nixos-config/dotfiles/` is a separate flat copy used by the
-NixOS/home-manager pilot (not a git repo, not stow-structured). Do not merge the two;
-this repo is the live one for eva01.
