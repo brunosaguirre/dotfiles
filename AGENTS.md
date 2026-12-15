@@ -45,7 +45,7 @@ This repo is public. No credential ever goes in it.
   `~/.config/fish/secrets.fish` on a new machine.
 - `opencode/opencode.json` references `{env:ALIBABA_MAAS_API_KEY}` instead of a literal key.
 - Before any push that touches new files, run the check:
-  `git grep -IicE 'AIzaSy[0-9A-Za-z_-]{20,}|sk-or-v1-|pplx-[A-Za-z0-9]{10,}|nvapi-[A-Za-z0-9_-]{20,}'`
+  `git grep -IicE 'AIzaSy[0-9A-Za-z_-]{20,}|sk-or-v1-[A-Za-z0-9]{20,}|pplx-[A-Za-z0-9]{10,}|nvapi-[A-Za-z0-9_-]{20,}'`
   — it must print nothing.
 
 ## Adding a package
