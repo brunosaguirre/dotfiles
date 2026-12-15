@@ -35,6 +35,19 @@ Runtime state that apps rewrite, caches, and secrets stay out of the repo:
 (`plasma-org.kde.plasma.desktop-appletsrc`), browser profiles, `.ssh`, `.hermes`.
 `nvim/.gitignore` is in the repo but not linked (stow's built-in ignore list skips it).
 
+## Secrets
+
+This repo is public. No credential ever goes in it.
+
+- API keys live in `~/.config/fish/secrets.fish` (mode 600, outside the stow tree,
+  gitignored). `config.fish` sources it when present.
+- `fish/secrets.fish.example` is the tracked placeholder twin — copy it to
+  `~/.config/fish/secrets.fish` on a new machine.
+- `opencode/opencode.json` references `{env:ALIBABA_MAAS_API_KEY}` instead of a literal key.
+- Before any push that touches new files, run the check:
+  `git grep -IicE 'AIzaSy[0-9A-Za-z_-]{20,}|sk-or-v1-|pplx-[A-Za-z0-9]{10,}|nvapi-[A-Za-z0-9_-]{20,}'`
+  — it must print nothing.
+
 ## Adding a package
 
 ```bash
